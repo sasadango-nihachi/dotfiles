@@ -256,7 +256,7 @@ completion = {
 
 ## nvim-bare（実験用の最小構成）
 
-`~/.config/nvim-bare/init.lua`（63行）。プラグインも LazyVim も無い素の Neovim。
+`~/.config/nvim-bare/init.lua`（45行）。プラグインも LazyVim も無い素の Neovim。
 「この挙動は LazyVim のせいか、Neovim 本体か」を切り分けるための実験室。
 
 ```bash
