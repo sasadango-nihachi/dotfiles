@@ -1,2 +1,2 @@
--- bootstrap and load LazyVim
+-- lazy.nvim を用意してプラグインを読む
 require("config.lazy")

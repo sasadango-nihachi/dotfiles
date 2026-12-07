@@ -22,7 +22,7 @@
 | ファイル | 対応する設定 |
 |---|---|
 | [emacs/init_config.md](emacs/init_config.md) | `.emacs.d/init.el` |
-| [nvim/nvim_config.md](nvim/nvim_config.md) | `.config/nvim/`（LazyVim）と `.config/nvim-bare/` |
+| [nvim/nvim_config.md](nvim/nvim_config.md) | `.config/nvim/`（lazy.nvim だけ）と `.config/nvim-bare/` |
 | [vim/vimrc_config.md](vim/vimrc_config.md) | `.vimrc` |
 | [wezterm/wezterm_config.md](wezterm/wezterm_config.md) | `.wezterm.lua` |
 | [tmux/tmux_config.md](tmux/tmux_config.md) | `.tmux.conf` |
