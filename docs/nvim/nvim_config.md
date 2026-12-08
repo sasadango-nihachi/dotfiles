@@ -21,10 +21,11 @@ git show c207f26:docs/nvim/nvim_config.md
 
 ```
 .config/nvim/
-  init.lua              -- config.lazy を読むだけ
+  init.lua              -- config.lazy と config.keymaps を読む
   lua/
     config/
       lazy.lua          -- lazy.nvim のブートストラップと spec
+      keymaps.lua       -- キーの割り当て（下記）
     plugins/            -- プラグインの定義（1プラグイン1ファイル）
       init.lua          -- 空の定義（下記）
 ```
@@ -38,6 +39,12 @@ git show c207f26:docs/nvim/nvim_config.md
 
 lazy.nvim が無ければ git clone する公式のブートストラップ入り。**別環境では
 `nvim` を起動するだけ**で lazy.nvim と、`lua/plugins/` に書いたプラグインが揃う。
+
+## keymaps.lua
+
+| キー | モード | 内容 |
+|---|---|---|
+| 矢印キー（上下左右） | ノーマル・挿入・ビジュアル | 何もしない（`<Nop>`）。hjkl で動く練習のため。nvim-bare と同じ |
 
 ## plugins/init.lua（空の定義）
 
