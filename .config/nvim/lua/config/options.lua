@@ -7,3 +7,7 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.expandtab = true
+
+-- 行番号。カーソル行は本当の番号、ほかの行はカーソルからの距離（d4j の 4 を画面で読む）
+vim.opt.number = true
+vim.opt.relativenumber = true

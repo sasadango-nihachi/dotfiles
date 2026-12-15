@@ -29,6 +29,9 @@ git show c207f26:docs/nvim/nvim_config.md
       keymaps.lua       -- キーの割り当て（下記）
     plugins/            -- プラグインの定義（1プラグイン1ファイル）
       init.lua          -- 空の定義（下記）
+  after/
+    ftplugin/           -- ファイルの種類ごとの設定（下記）
+      javascript.lua
 ```
 
 - `require("config.lazy")` は `lua/config/lazy.lua` を読む。`lua/` の下は `require` で読める場所
@@ -47,10 +50,22 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 |---|---|---|
 | `tabstop` `shiftwidth` `softtabstop` | 4 | 主に書く Python と Markdown の慣例が4スペース |
 | `expandtab` | true | 字下げをスペースで入れる |
+| `number` `relativenumber` | true | カーソル行は本当の行番号、ほかの行はカーソルからの距離。`d4j` の 4 を数えずに画面で読む |
 
 - タブが決まりの Makefile、2スペースが慣例の YAML は、Neovim 標準の ftplugin が上書きする
 - リポジトリに `.editorconfig` があれば、Neovim が標準で読んでそちらを優先する
 - 既存のファイルは開いただけでは書き換わらない。タブ文字で字下げしてあるファイルを直すと、スペースが混ざる
+
+## after/ftplugin/（ファイルの種類ごとの設定）
+
+`after/ftplugin/<種類>.lua` は、そのファイルの種類を開いたときに Neovim 標準の ftplugin のあとで読まれる。
+`vim.opt_local` で、そのバッファだけに効かせる。種類は `:set ft?` で確かめる（拡張子ではなく filetype の名前）。
+
+| ファイル | 中身 |
+|---|---|
+| `javascript.lua` | 字下げを2スペースにする（Prettier の既定に合わせる）。種類ごとに変える例として置いている。TypeScript（`typescript`）は別の種類なので4のまま |
+
+`.editorconfig` があれば、こちらより優先される。
 
 ## keymaps.lua
 
