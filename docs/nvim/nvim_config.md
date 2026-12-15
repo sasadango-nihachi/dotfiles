@@ -53,6 +53,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | `number` `relativenumber` | true | カーソル行は本当の行番号、ほかの行はカーソルからの距離。`d4j` の 4 を数えずに画面で読む |
 | `clipboard` | `unnamedplus` | ヤンクを macOS のクリップボードと共有する。消したもの（`dd` など）も入るので、外でコピーしたものが上書きされる。やめ方はコメントに書いてある |
 | `virtualedit` | `block` | 矩形選択のときだけ、文字の無い行末の先までカーソルを動かせる。右側に同じ列で書き足すため |
+| `wildmode` | `list:longest,full` | `:` のあとの Tab 補完をシェルと同じ動きにする。1回目は共通の部分まで埋めて一覧を出し、2回目から候補を順に送る |
 
 - タブが決まりの Makefile、2スペースが慣例の YAML は、Neovim 標準の ftplugin が上書きする
 - リポジトリに `.editorconfig` があれば、Neovim が標準で読んでそちらを優先する

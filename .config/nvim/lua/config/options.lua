@@ -22,3 +22,10 @@ vim.opt.clipboard = "unnamedplus"
 -- 矩形選択（Ctrl+v）のときだけ、文字の無い行末の先までカーソルを動かせる。
 -- 長さの違う行の右側に、同じ列でコメントなどを書き足すときに使う（Ctrl+v で下に伸ばして I）。
 vim.opt.virtualedit = "block"
+
+-- : のあとの Tab 補完の出方。シェル（zsh や bash）の Tab 補完と同じ動きにする。
+-- 1回目の Tab は候補に共通する部分まで埋めて一覧を出す（list:longest）。
+-- 2回目からは候補を1つずつ埋めて順に送る（full）。
+-- 例: memo_apple.md と memo_banana.md があるとき、:e me<Tab> で :e memo_ まで埋まり、b<Tab> で memo_banana.md になる。
+-- 既定（"full"）は1回目の Tab ですぐ1つ目の候補を埋める。戻すときはこの行をコメントアウトする。
+vim.opt.wildmode = { "list:longest", "full" }
