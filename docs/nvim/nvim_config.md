@@ -48,6 +48,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 
 | オプション | 値 | 理由 |
 |---|---|---|
+| `mapleader` `maplocalleader` | Space | 親指で押せる。lazy.nvim より先に決める必要があるので options.lua に置く |
 | `tabstop` `shiftwidth` `softtabstop` | 4 | 主に書く Python と Markdown の慣例が4スペース |
 | `expandtab` | true | 字下げをスペースで入れる |
 | `number` `relativenumber` | true | カーソル行は本当の行番号、ほかの行はカーソルからの距離。`d4j` の 4 を数えずに画面で読む |

@@ -1,5 +1,11 @@
 -- オプション。init.lua から require する。
 
+-- leader キーを Space にする（既定は \）。自分で作るキーの頭に付ける前置きのキー。
+-- 親指で押せてホームポジションから手が動かない。ノーマルモードの Space（l と同じ「1文字右へ」）は使えなくなる。
+-- lazy.nvim がプラグインのキーを登録する前に決める必要があるので、init.lua で lazy より先に読むこのファイルに置く。
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- 字下げは4スペース（Python と Markdown の慣例に合わせる）。
 -- Makefile や YAML は Neovim 標準の ftplugin が上書きする。
 -- リポジトリに .editorconfig があればそちらが優先される。
