@@ -84,7 +84,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | ファイル | プラグイン | 内容 |
 |---|---|---|
 | `colorscheme.lua` | rebelot/kanagawa.nvim | 配色。葛飾北斎の「神奈川沖浪裏」の色合い。黒に近い背景の dragon を使う（ほかに wave、lotus）。`priority = 1000` でほかのプラグインより先に読む |
-| `markdown.lua` | MeanderingProgrammer/render-markdown.nvim | Markdown をバッファの中で装飾して表示する。挿入モードでは素に戻す（`render_modes`）。チェックボックスも装飾する。解析器は Neovim 本体に同梱のものを使う。記号は Nerd Font（HackGen Console NF） |
+| `markdown.lua` | MeanderingProgrammer/render-markdown.nvim | Markdown をバッファの中で装飾して表示する。挿入モードでは素に戻す（`render_modes`）。チェックボックスも装飾する。表は本文の行のあいだにも横線を引く（`pipe_table.grid`）。解析器は Neovim 本体に同梱のものを使う。記号は Nerd Font（HackGen Console NF） |
 
 ## plugins/init.lua（空の定義）
 

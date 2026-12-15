@@ -18,5 +18,10 @@ return {
     -- - [ ] と - [x] をチェックボックスの記号で表示する。
     -- tank の paper-search や dividend-screening の出力が - [ ] のリストなので有効にしておく。
     checkbox = { enabled = true },
+
+    -- 表の本文の行のあいだにも横線を引く（既定は false で、外枠と列の縦線と見出しの下の線だけ）。
+    -- 行の区切りが見えて表らしくなる代わりに、表が縦に長くなる。
+    -- 画面より広い表をセルの中で折り返す wrap = true は既定のまま。
+    pipe_table = { grid = true },
   },
 }
