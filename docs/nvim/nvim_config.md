@@ -30,6 +30,7 @@ git show c207f26:docs/nvim/nvim_config.md
     plugins/            -- プラグインの定義（1プラグイン1ファイル）
       init.lua          -- 空の定義（下記）
       colorscheme.lua   -- 配色（kanagawa.nvim の dragon）
+      markdown.lua      -- Markdown の表示（render-markdown.nvim）
   after/
     ftplugin/           -- ファイルの種類ごとの設定（下記）
       javascript.lua
@@ -83,6 +84,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | ファイル | プラグイン | 内容 |
 |---|---|---|
 | `colorscheme.lua` | rebelot/kanagawa.nvim | 配色。葛飾北斎の「神奈川沖浪裏」の色合い。黒に近い背景の dragon を使う（ほかに wave、lotus）。`priority = 1000` でほかのプラグインより先に読む |
+| `markdown.lua` | MeanderingProgrammer/render-markdown.nvim | Markdown をバッファの中で装飾して表示する。挿入モードでは素に戻す（`render_modes`）。チェックボックスも装飾する。解析器は Neovim 本体に同梱のものを使う。記号は Nerd Font（HackGen Console NF） |
 
 ## plugins/init.lua（空の定義）
 
