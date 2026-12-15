@@ -29,6 +29,7 @@ git show c207f26:docs/nvim/nvim_config.md
       keymaps.lua       -- キーの割り当て（下記）
     plugins/            -- プラグインの定義（1プラグイン1ファイル）
       init.lua          -- 空の定義（下記）
+      colorscheme.lua   -- 配色（kanagawa.nvim の dragon）
   after/
     ftplugin/           -- ファイルの種類ごとの設定（下記）
       javascript.lua
@@ -76,6 +77,12 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | キー | モード | 内容 |
 |---|---|---|
 | 矢印キー（上下左右） | ノーマル・挿入・ビジュアル | 何もしない（`<Nop>`）。hjkl で動く練習のため。nvim-bare と同じ |
+
+## plugins/
+
+| ファイル | プラグイン | 内容 |
+|---|---|---|
+| `colorscheme.lua` | rebelot/kanagawa.nvim | 配色。葛飾北斎の「神奈川沖浪裏」の色合い。黒に近い背景の dragon を使う（ほかに wave、lotus）。`priority = 1000` でほかのプラグインより先に読む |
 
 ## plugins/init.lua（空の定義）
 
