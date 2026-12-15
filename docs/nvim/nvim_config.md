@@ -51,6 +51,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | `tabstop` `shiftwidth` `softtabstop` | 4 | 主に書く Python と Markdown の慣例が4スペース |
 | `expandtab` | true | 字下げをスペースで入れる |
 | `number` `relativenumber` | true | カーソル行は本当の行番号、ほかの行はカーソルからの距離。`d4j` の 4 を数えずに画面で読む |
+| `clipboard` | `unnamedplus` | ヤンクを macOS のクリップボードと共有する。消したもの（`dd` など）も入るので、外でコピーしたものが上書きされる。やめ方はコメントに書いてある |
 
 - タブが決まりの Makefile、2スペースが慣例の YAML は、Neovim 標準の ftplugin が上書きする
 - リポジトリに `.editorconfig` があれば、Neovim が標準で読んでそちらを優先する
