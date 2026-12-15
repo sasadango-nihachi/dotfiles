@@ -1,3 +1,6 @@
+-- オプション
+require("config.options")
+
 -- lazy.nvim を用意してプラグインを読む
 require("config.lazy")
 

@@ -21,9 +21,10 @@ git show c207f26:docs/nvim/nvim_config.md
 
 ```
 .config/nvim/
-  init.lua              -- config.lazy と config.keymaps を読む
+  init.lua              -- config.options、config.lazy、config.keymaps の順に読む
   lua/
     config/
+      options.lua       -- オプション（下記）
       lazy.lua          -- lazy.nvim のブートストラップと spec
       keymaps.lua       -- キーの割り当て（下記）
     plugins/            -- プラグインの定義（1プラグイン1ファイル）
@@ -39,6 +40,17 @@ git show c207f26:docs/nvim/nvim_config.md
 
 lazy.nvim が無ければ git clone する公式のブートストラップ入り。**別環境では
 `nvim` を起動するだけ**で lazy.nvim と、`lua/plugins/` に書いたプラグインが揃う。
+
+## options.lua
+
+| オプション | 値 | 理由 |
+|---|---|---|
+| `tabstop` `shiftwidth` `softtabstop` | 4 | 主に書く Python と Markdown の慣例が4スペース |
+| `expandtab` | true | 字下げをスペースで入れる |
+
+- タブが決まりの Makefile、2スペースが慣例の YAML は、Neovim 標準の ftplugin が上書きする
+- リポジトリに `.editorconfig` があれば、Neovim が標準で読んでそちらを優先する
+- 既存のファイルは開いただけでは書き換わらない。タブ文字で字下げしてあるファイルを直すと、スペースが混ざる
 
 ## keymaps.lua
 
