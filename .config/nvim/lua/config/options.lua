@@ -18,3 +18,7 @@ vim.opt.relativenumber = true
 -- やめるときはこの行をコメントアウトする。外とやり取りするときだけ "+ を付ける素の Vim の流儀になる
 -- （"+yy でクリップボードにヤンク、"+p でクリップボードから貼る。毎回2打鍵増える）。
 vim.opt.clipboard = "unnamedplus"
+
+-- 矩形選択（Ctrl+v）のときだけ、文字の無い行末の先までカーソルを動かせる。
+-- 長さの違う行の右側に、同じ列でコメントなどを書き足すときに使う（Ctrl+v で下に伸ばして I）。
+vim.opt.virtualedit = "block"
