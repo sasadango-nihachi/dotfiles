@@ -3,10 +3,10 @@
 -- 字下げは4スペース（Python と Markdown の慣例に合わせる）。
 -- Makefile や YAML は Neovim 標準の ftplugin が上書きする。
 -- リポジトリに .editorconfig があればそちらが優先される。
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 4
-vim.opt.expandtab = true
+vim.opt.tabstop = 4      -- タブ文字を何マスで表示するか
+vim.opt.shiftwidth = 4   -- >> や自動の字下げで1段に入れる幅
+vim.opt.softtabstop = 4  -- Tab と BackSpace で動く幅（スペースでもタブのように1段ずつ消える）
+vim.opt.expandtab = true -- Tab キーでタブ文字ではなくスペースを入れる
 
 -- 行番号。カーソル行は本当の番号、ほかの行はカーソルからの距離（d4j の 4 を画面で読む）
 vim.opt.number = true
