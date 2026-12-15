@@ -26,7 +26,8 @@ vim.opt.relativenumber = true
 vim.opt.clipboard = "unnamedplus"
 
 -- 矩形選択（Ctrl+v）のときだけ、文字の無い行末の先までカーソルを動かせる。
--- 長さの違う行の右側に、同じ列でコメントなどを書き足すときに使う（Ctrl+v で下に伸ばして I）。
+-- 長さの違う行の右側に、同じ列でコメントなどを書き足すときに使う
+-- （Ctrl+v で下に伸ばし、22| のように書き足す列まで右に広げて A。I だと選択の左端に入る）。
 vim.opt.virtualedit = "block"
 
 -- : のあとの Tab 補完の出方。シェル（zsh や bash）の Tab 補完と同じ動きにする。
