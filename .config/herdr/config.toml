@@ -8,3 +8,14 @@
 # 代わりに Ctrl+a は、zsh の「行頭へ」と Neovim の「数を1増やす」を herdr が先に取る。
 # WezTerm の leader は Ctrl+g なのでかぶらない。
 prefix = "ctrl+a"
+
+# 案（まだ有効にしていない）: prefix のあと Alt+g で lazygit を浮かせて開き、q で閉じる。
+# push だけさっと押して戻る用。使うときは下の6行のコメントを外す。
+# 浮かせた lazygit が今の pane のリポジトリで開くか、macOS で Alt（Option）の組み合わせが効くかは未確認。
+# Alt が効かなければ Alt なしの空いているキーにする（prefix+g は既定で「移動先を探す」なので使えない）。
+# [[keys.command]]
+# key = "prefix+alt+g"
+# type = "popup"
+# command = "lazygit"
+# width = "80%"
+# height = "80%"
