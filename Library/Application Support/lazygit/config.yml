@@ -1,0 +1,16 @@
+# lazygit の設定。~/Library/Application Support/lazygit/config.yml にこのファイルへのリンクを張って使う。
+# 同じフォルダには state.yml（最後に開いたリポジトリなどの状態）も置かれるので、フォルダごとはリンクしない。
+# 既定の全項目は `lazygit --config` で見られる。
+
+# VS Code の Source Control の欄のように、herdr の左の細い pane で縦長に使う形にする。
+gui:
+  portraitMode: always          # 幅や高さに関係なく、枠（1〜5）を上に積み、差分を下に出す（既定の auto は幅84列以下・高さ46行以上のときだけ）
+  expandFocusedSidePanel: true  # 選んでいる枠だけ縦に長くする（Commits を長く見られる）
+  showCommandLog: false         # lazygit が走らせた git コマンドのログの欄を消す
+  showBottomLine: false         # 下のキーの案内の行を消す（キーは ? で見られる）
+  showRandomTip: false          # 起動したときの使い方の一言を消す
+
+# 既定のまま（メモ）:
+#   git.autoRefresh: true  … 10秒ごとに手元の変更を読み直す（refresher.refreshInterval）
+#   git.autoFetch: true    … 開いている間、60秒ごとに裏で git fetch して GitHub に問い合わせる（refresher.fetchInterval）
+#                            止めるなら git: { autoFetch: false }

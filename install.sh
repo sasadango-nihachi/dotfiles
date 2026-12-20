@@ -52,6 +52,7 @@ CONFIG_DIRS=(
 NESTED_FILES=(
     ".emacs.d/init.el"
     ".config/herdr/config.toml"
+    "Library/Application Support/lazygit/config.yml"
 )
 # ↑ ホーム直下のサブディレクトリ内にある「個別ファイル」のリスト
 #   ディレクトリ丸ごとリンクすると困る場合に使う

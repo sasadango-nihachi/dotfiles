@@ -27,6 +27,7 @@
 | [wezterm/wezterm_config.md](wezterm/wezterm_config.md) | `.wezterm.lua` |
 | [tmux/tmux_config.md](tmux/tmux_config.md) | `.tmux.conf` |
 | [herdr/herdr_config.md](herdr/herdr_config.md) | `.config/herdr/config.toml` |
+| [lazygit/lazygit_config.md](lazygit/lazygit_config.md) | `Library/Application Support/lazygit/config.yml` |
 | [git/git_config.md](git/git_config.md) | `.gitconfig` / `.gitignore_global` |
 | [jrnl/jrnl_config.md](jrnl/jrnl_config.md) | `.config/jrnl/jrnl.yaml` |
 | [hyper/hyper_config.md](hyper/hyper_config.md) | `.hyper.js`（WezTerm へ移行済み） |
