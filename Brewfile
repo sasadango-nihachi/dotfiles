@@ -19,6 +19,7 @@ tap "carlocab/personal"
 tap "homebrew/services"
 tap "ngrok/ngrok"
 tap "oven-sh/bun"
+tap "stablyai/orca"
 # C parser in Python
 brew "pycparser"
 # C Foreign Function Interface for Python
@@ -45,10 +46,16 @@ brew "ghcup"
 brew "git"
 # Render markdown on the CLI
 brew "glow"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
 # Command-line note taker
 brew "jrnl"
+# Simple terminal UI for git commands
+brew "lazygit"
+# LLVM's OpenMP runtime library
+brew "libomp"
 # MIT/GNU Scheme development tools and runtime library
 brew "mit-scheme"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -101,7 +108,9 @@ cask "codex"
 cask "coteditor"
 # GNU Emacs text editor
 cask "emacs-app"
+# Japanese coding typeface combining Hack and GenJyuu Gothic
 cask "font-hackgen"
+# Japanese Hack variant with Nerd Fonts icons
 cask "font-hackgen-nerd"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -115,6 +124,8 @@ cask "mactex"
 cask "obs"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca", trusted: true
 # Kubernetes and container management on the desktop
 cask "rancher"
 # Control your tools with a few keystrokes
@@ -127,9 +138,12 @@ cask "visual-studio-code"
 cask "vlc"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
+# Multiplayer code editor
+cask "zed"
 # Video communication and virtual meeting platform
 cask "zoom"
 vscode "anthropic.claude-code"
+vscode "cordx56.rustowl-vscode"
 vscode "hashicorp.terraform"
 vscode "liviuschera.noctis"
 vscode "marp-team.marp-vscode"
@@ -143,6 +157,8 @@ vscode "ms-toolsai.jupyter-renderers"
 vscode "ms-toolsai.vscode-jupyter-cell-tags"
 vscode "ms-toolsai.vscode-jupyter-slideshow"
 vscode "ritwickdey.liveserver"
+vscode "rust-lang.rust-analyzer"
 vscode "svelte.svelte-vscode"
 vscode "yzane.markdown-pdf"
 uv "harlequin"
+uv "tumu"
