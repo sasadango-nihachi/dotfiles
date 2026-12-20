@@ -1,0 +1,10 @@
+# herdr の設定。~/.config/herdr/config.toml にこのファイルへのリンクを張って使う。
+# ~/.config/herdr/ にはソケット・ログ・session.json も置かれるので、ディレクトリごとはリンクしない。
+# 既定の全項目は `herdr --default-config` で見られる。書き換えたら `herdr server reload-config` で読み直す。
+
+[keys]
+# prefix（herdr の操作の頭に押すキー）を Ctrl+b から Ctrl+a に変える。
+# 既定の Ctrl+b は Neovim の「1ページ上」とかぶり、herdr の中の Neovim で使えなくなるため。
+# 代わりに Ctrl+a は、zsh の「行頭へ」と Neovim の「数を1増やす」を herdr が先に取る。
+# WezTerm の leader は Ctrl+g なのでかぶらない。
+prefix = "ctrl+a"
