@@ -56,6 +56,17 @@ config.leader = { key = 'g', mods = 'CTRL', timeout_milliseconds = 3000 }
 `act.AdjustPaneSize` の第2引数は1回あたりのセル数。リーダーが3秒タイムアウト式で
 **連打が効かない**ため、1回の移動量を大きめに取らないと実用にならない。
 
+## Esc で英数に戻す
+
+`Escape` を押すと、Esc をそのままペインに送ったうえで、`osascript` から英数キー（key code 102）を送る。
+Neovim や Claude Code の vim モードで、日本語を打ったあと Esc で NORMAL に戻ったときに、
+入力ソースが日本語のまま残って `j` が「ｊ」になるのを防ぐため。
+
+- OS 全体（Karabiner-Elements）ではなく WezTerm に入れたのは、WezTerm の中の Esc だけを対象にするため。SSH 先の Neovim でも、手元の WezTerm が切り替えるので効く
+- `background_child_process` にしてあるのは、`osascript` の起動待ちでキー入力を止めないため
+- WezTerm に**アクセシビリティの許可**（システム設定 > プライバシーとセキュリティ > アクセシビリティ）が要る
+- 挿入に戻ったときに元の入力に戻す機能は無い（かなキーは自分で押す）
+
 ## 変更するときのメモ
 
 - 配色を変えるときは、有効な `config.color_scheme` 行を1本だけにする

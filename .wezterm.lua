@@ -74,6 +74,18 @@ config.keys = {
   { key = '1', mods = 'LEADER', action = act.ActivateTab(0) },
   { key = '2', mods = 'LEADER', action = act.ActivateTab(1) },
   -- 必要に応じて3-9も追加
+
+  -- Esc で入力ソースを英数に戻す（Neovim / Claude Code の vim モードで、NORMAL に戻ったとき日本語入力のままにしない）
+  -- Esc はそのままペインに送り、あわせて英数キー（key code 102）を System Events から送る。
+  -- WezTerm にアクセシビリティの許可が要る。変換中の Esc は IME が先に受けるので、ここには来ない想定
+  {
+    key = 'Escape',
+    mods = 'NONE',
+    action = wezterm.action_callback(function(window, pane)
+      window:perform_action(act.SendKey { key = 'Escape' }, pane)
+      wezterm.background_child_process { 'osascript', '-e', 'tell application "System Events" to key code 102' }
+    end),
+  },
 }
 
 return config
