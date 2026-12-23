@@ -23,6 +23,17 @@ prefix = "ctrl+a"
 - `Ctrl+a` は zsh の「行頭へ」と、Neovim の「カーソルの数を1増やす」を herdr が先に取る
 - WezTerm の leader は `Ctrl+g`（`docs/wezterm/wezterm_config.md`）なのでかぶらない
 
+## サイドバーの Claude の行に題を出す
+
+```toml
+[ui.sidebar.agents.rows_by_agent]
+claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["agent"]]
+```
+
+- herdr のタブ名は herdr が持つ名前（作るときに入れるか、`prefix` `Shift+t` で変える。入れなければ 1、2 と番号になる）で、Claude Code の `/rename` で付けた題はタブ名にはならない
+- Claude Code の題は端末のタイトルとして herdr に届くので、サイドバーのエージェントの行に `terminal_title_stripped` の行を足して見る
+- 既定は「状態・workspace・タブ」「エージェント名」の2行。Claude の行だけ、間に題を入れて3行にした（`herdr --default-config` にコメントで入っている例と同じ）
+
 ## 変更するときの注意
 
 - 既定の全項目は `herdr --default-config` で見られる

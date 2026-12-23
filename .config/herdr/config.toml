@@ -19,3 +19,9 @@ prefix = "ctrl+a"
 # command = "lazygit"
 # width = "80%"
 # height = "80%"
+
+# サイドバーの Claude の行に、Claude Code が付けた題（/rename の名前など、端末のタイトル）を1行足す。
+# herdr のタブ名は herdr が持つ別の名前で、Claude Code の題はタブ名にはならないため、サイドバーの側で見る。
+# 既定は [状態・workspace・タブ] [エージェント名] の2行。間に題の行を入れて3行にする。
+[ui.sidebar.agents.rows_by_agent]
+claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["agent"]]
