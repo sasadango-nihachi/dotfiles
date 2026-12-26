@@ -9,3 +9,43 @@ end
 -- ファイルで - を押すとそのフォルダ、続けて - を押すと上へ上がっていく（oil.nvim も同じ割り当て）。
 -- もともとの - （前の行の先頭の文字へ移る）は k と ^ で代わりになる。
 vim.keymap.set("n", "-", "<cmd>Ex<cr>")
+
+-- Markdown のチェックボックス。ノーマルモードの Enter で、カーソル行の [ ] と [x] を切り替える（[?] は [x] にする）。
+-- チェックボックスの無い行では、もともとの Enter（次の行の先頭の文字へ移る）のまま。
+local function md_toggle_checkbox()
+  local line = vim.api.nvim_get_current_line()
+  local new, n = line:gsub("^(%s*[-*+] )%[[xX]%]", "%1[ ]", 1)
+  if n == 0 then
+    new, n = line:gsub("^(%s*[-*+] )%[[ ?]%]", "%1[x]", 1)
+  end
+  if n == 0 then
+    vim.cmd("normal! +")
+    return
+  end
+  vim.api.nvim_set_current_line(new)
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("my_markdown_checkbox", { clear = true }),
+  pattern = "markdown",
+  callback = function(ev)
+    vim.keymap.set("n", "<CR>", md_toggle_checkbox, { buffer = ev.buf, silent = true, desc = "チェックボックスの切り替え" })
+  end,
+})
+
+-- gx で、カーソル行の最初の URL をブラウザで開く。標準の gx はカーソルを URL の上に置く必要があるが、
+-- render-markdown が URL を隠すので、行の文字から拾う。URL が無い行では、カーソル下のファイル名や URL を開く。
+vim.keymap.set("n", "gx", function()
+  local line = vim.api.nvim_get_current_line()
+  local url = line:match("%]%((https?://[^)%s]+)%)") or line:match("(https?://[^%s)\"'<>%]]+)")
+  if url then
+    vim.ui.open(url)
+    return
+  end
+  local cfile = vim.fn.expand("<cfile>")
+  if cfile:match("^%w+://") or vim.fn.filereadable(cfile) == 1 or vim.fn.isdirectory(cfile) == 1 then
+    vim.ui.open(cfile)
+  else
+    vim.notify("この行にリンクがありません", vim.log.levels.WARN)
+  end
+end, { silent = true, desc = "行のリンクをブラウザで開く" })
