@@ -59,3 +59,7 @@ vim.opt.wildignore:append({
   "*/.venv/*", -- uv の仮想環境（無くても候補には出ないが、意図を残すために書く）
   "*/.git/*", -- git の中身（同上）
 })
+
+-- 長い行の折り返し。折り返した行の頭を元の行の字下げにそろえ、英単語の途中では折り返さない（表示だけで、ファイルは変わらない）
+vim.opt.breakindent = true
+vim.opt.linebreak = true
