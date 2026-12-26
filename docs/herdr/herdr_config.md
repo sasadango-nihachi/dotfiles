@@ -34,6 +34,18 @@ claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["age
 - Claude Code の題は端末のタイトルとして herdr に届くので、サイドバーのエージェントの行に `terminal_title_stripped` の行を足して見る
 - 既定は「状態・workspace・タブ」「エージェント名」の2行。Claude の行だけ、間に題を入れて3行にした（`herdr --default-config` にコメントで入っている例と同じ）
 
+## 通知の音を自分の mp3 にする
+
+```toml
+[ui.sound]
+path = "../../Music/choma-boo.mp3"
+```
+
+- 裏の workspace のエージェントが終わったとき・承認待ちになったときの音を、`~/Music/choma-boo.mp3` にした。`path` はすべての通知音にかかる（終わったときだけは `done_path`、承認待ちだけは `request_path`）
+- herdr は `~` を展開しない（`~/Music/...` と書くと `~/.config/herdr/~/Music/...` を探しにいく）。相対パスは、リンク先の dotfiles ではなくリンク元の `~/.config/herdr/` から解決されるので、`../../Music/` が `~/Music/` になる
+- 絶対パスにするとホームのフォルダ名が設定に載るので、相対パスで書いた
+- 音のファイルは dotfiles に入れていない。ファイルが無い PC では `herdr config check` が `missing sound file ... using default sound` と出し、herdr の既定の音が鳴る
+
 ## 変更するときの注意
 
 - 既定の全項目は `herdr --default-config` で見られる

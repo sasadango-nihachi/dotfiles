@@ -25,3 +25,10 @@ prefix = "ctrl+a"
 # 既定は [状態・workspace・タブ] [エージェント名] の2行。間に題の行を入れて3行にする。
 [ui.sidebar.agents.rows_by_agent]
 claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["agent"]]
+
+# 通知の音を自分の mp3 にする（裏の workspace のエージェントが終わったとき・承認待ちになったとき）。
+# ファイルが無い PC では herdr の既定の音が鳴る。音のファイルは dotfiles に入れていない。
+# herdr は ~ を展開しない。相対パスはリンク元の ~/.config/herdr/ から解決されるので、
+# ../../Music/ が ~/Music/ になる（絶対パスにするとホームのフォルダ名が設定に載るため相対で書く）。
+[ui.sound]
+path = "../../Music/choma-boo.mp3"
