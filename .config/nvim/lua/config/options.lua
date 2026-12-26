@@ -36,3 +36,26 @@ vim.opt.virtualedit = "block"
 -- 例: memo_apple.md と memo_banana.md があるとき、:e me<Tab> で :e memo_ まで埋まり、b<Tab> で memo_banana.md になる。
 -- 既定（"full"）は1回目の Tab ですぐ1つ目の候補を埋める。戻すときはこの行をコメントアウトする。
 vim.opt.wildmode = { "list:longest", "full" }
+
+-- :find でサブフォルダの中まで探す（既定の ".,," は今いるフォルダだけを見る）。
+-- 例: :find opt<Tab> で lua/config/options.lua が候補に出る。:find *conf* のように * も使える。
+-- node_modules や .git の中まで探すので、大きいリポジトリでは遅い。困ったら findfunc と fd に替える。
+vim.opt.path:append("**")
+
+-- :find や :e の Tab 補完で、候補から除くファイルとフォルダ（ビルドの結果、パッケージ、キャッシュ）。
+-- 見つかった候補をあとから除くだけで、探すときには中も辿るので速くはならない。
+-- 名前が . で始まるフォルダ（.venv や .mypy_cache）は ** が中に入らないので、書かなくても候補に出ない。
+-- target、dist、build はありふれた名前なので、手で書いたファイルをこの名前のフォルダに置くと候補から消える。
+-- 除いたフォルダの中も、名前を全部打てば :e で開ける。
+vim.opt.wildignore:append({
+  "*/node_modules/*", -- npm、pnpm、yarn のパッケージ
+  "*/target/*", -- cargo（Rust）のビルドの結果。dbt がコンパイルした SQL と manifest.json もここに入る
+  "*/dbt_packages/*", -- dbt deps で入れたパッケージ
+  "*/dbt_modules/*", -- 同じく（dbt の古い版での名前）
+  "*/__pycache__/*", -- Python のバイトコードのキャッシュ
+  "*.pyc", -- 同じく（__pycache__ の外に出ることがある）
+  "*/dist/*", -- 配布用にビルドしたもの（Vite、Python のパッケージ作成など）
+  "*/build/*", -- ビルドの結果
+  "*/.venv/*", -- uv の仮想環境（無くても候補には出ないが、意図を残すために書く）
+  "*/.git/*", -- git の中身（同上）
+})
