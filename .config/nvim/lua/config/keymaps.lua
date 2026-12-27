@@ -14,7 +14,8 @@ vim.keymap.set("n", "-", "<cmd>Ex<cr>")
 -- <leader>e（スペース → e）で、左に細い netrw をツリーの形で開く。もう一度押すと閉じる（:Lexplore は開閉を兼ねる）。
 -- そこで開いたファイルは右の元のウィンドウに出る。ツリーの形はこのキーで開くときだけで、- で開く netrw は今の形のまま。
 vim.keymap.set("n", "<leader>e", function()
-  local prev_style, prev_size = vim.g.netrw_liststyle, vim.g.netrw_winsize
+  -- 戻す値。netrw は後で g:netrw_liststyle などを読むので、消さずに既定の値（0 と 50）を入れて戻す
+  local prev_style, prev_size = vim.g.netrw_liststyle or 0, vim.g.netrw_winsize or 50
   vim.g.netrw_liststyle = 3 -- 3 = ツリーの形（i で切り替わる4つの形の最後）
   vim.g.netrw_winsize = -30 -- 幅。マイナスは列の数で30列、プラスだと画面の何%か（既定は50%で半分を使う）
   vim.cmd("Lexplore")
