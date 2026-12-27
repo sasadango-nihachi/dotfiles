@@ -1,14 +1,25 @@
 -- キーの割り当て。init.lua から require する。
 
--- 矢印キーを封じて hjkl で動く（nvim-bare と同じ）
+-- 矢印キーを封じて hjkl で動く（nvim-bare と同じ）。
+-- 挿入モードだけは矢印キーを残す（書きながら1〜2文字動くたびに Esc で抜けなくて済むように）。
 for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
-  vim.keymap.set({ "n", "i", "v" }, key, "<Nop>")
+  vim.keymap.set({ "n", "v" }, key, "<Nop>")
 end
 
 -- - で今のファイルのあるフォルダを netrw で開く。netrw の中の - は親のフォルダへ上がるので、
 -- ファイルで - を押すとそのフォルダ、続けて - を押すと上へ上がっていく（oil.nvim も同じ割り当て）。
 -- もともとの - （前の行の先頭の文字へ移る）は k と ^ で代わりになる。
 vim.keymap.set("n", "-", "<cmd>Ex<cr>")
+
+-- <leader>e（スペース → e）で、左に細い netrw をツリーの形で開く。もう一度押すと閉じる（:Lexplore は開閉を兼ねる）。
+-- そこで開いたファイルは右の元のウィンドウに出る。ツリーの形はこのキーで開くときだけで、- で開く netrw は今の形のまま。
+vim.keymap.set("n", "<leader>e", function()
+  local prev_style, prev_size = vim.g.netrw_liststyle, vim.g.netrw_winsize
+  vim.g.netrw_liststyle = 3 -- 3 = ツリーの形（i で切り替わる4つの形の最後）
+  vim.g.netrw_winsize = -30 -- 幅。マイナスは列の数で30列、プラスだと画面の何%か（既定は50%で半分を使う）
+  vim.cmd("Lexplore")
+  vim.g.netrw_liststyle, vim.g.netrw_winsize = prev_style, prev_size
+end, { desc = "左にファイルツリー（netrw）を開閉" })
 
 -- Markdown のチェックボックス。ノーマルモードの Enter で、カーソル行の [ ] と [x] を切り替える（[?] は [x] にする）。
 -- チェックボックスの無い行では、もともとの Enter（次の行の先頭の文字へ移る）のまま。
