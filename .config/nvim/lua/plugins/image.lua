@@ -8,9 +8,10 @@
 --   * herdr の中でこの合図が WezTerm まで届くかは分かっていない（試して確かめる）
 --
 -- 依存:
---   * PNG はそのまま出せる
---   * PNG 以外（jpg・gif・webp・pdf など）は ImageMagick の magick で PNG に変換してから出す。
---     入っていなければ brew install imagemagick
+--   * ImageMagick（magick）が要る。brew install imagemagick
+--     PNG 以外（jpg・gif・webp・pdf など）は magick で PNG に変換してから出す。
+--     snacks の説明には「PNG は magick 無しで出せる」とあるが、今の版は PNG でも画像の大きさを
+--     magick identify で調べるので、magick が無いと PNG も「Conversion failed」で出ない
 --   * :checkhealth snacks で、端末が対応しているかと magick の有無を確かめられる
 return {
   "folke/snacks.nvim",
