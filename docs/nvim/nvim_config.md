@@ -53,7 +53,7 @@ lazy.nvim が無ければ git clone する公式のブートストラップ入�
 | `mapleader` `maplocalleader` | Space | 親指で押せる。lazy.nvim より先に決める必要があるので options.lua に置く |
 | `tabstop` `shiftwidth` `softtabstop` | 4 | 主に書く Python と Markdown の慣例が4スペース |
 | `expandtab` | true | 字下げをスペースで入れる |
-| `number` `relativenumber` | true | カーソル行は本当の行番号、ほかの行はカーソルからの距離。`d4j` の 4 を数えずに画面で読む |
+| `number` | true | 全部の行に本当の行番号を出す。見えている行へは `77G` や `:77` で飛ぶ。`relativenumber`（カーソルからの距離）は行番号で飛ぶのに邪魔なので使わない |
 | `clipboard` | `unnamedplus` | ヤンクを macOS のクリップボードと共有する。消したもの（`dd` など）も入るので、外でコピーしたものが上書きされる。やめ方はコメントに書いてある |
 | `virtualedit` | `block` | 矩形選択のときだけ、文字の無い行末の先までカーソルを動かせる。右側に同じ列で書き足すため |
 | `wildmode` | `list:longest,full` | `:` のあとの Tab 補完をシェルと同じ動きにする。1回目は共通の部分まで埋めて一覧を出し、2回目から候補を順に送る |

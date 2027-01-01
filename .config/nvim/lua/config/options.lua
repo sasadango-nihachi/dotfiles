@@ -14,9 +14,9 @@ vim.opt.shiftwidth = 4   -- >> や自動の字下げで1段に入れる幅
 vim.opt.softtabstop = 4  -- Tab と BackSpace で動く幅（スペースでもタブのように1段ずつ消える）
 vim.opt.expandtab = true -- Tab キーでタブ文字ではなくスペースを入れる
 
--- 行番号。カーソル行は本当の番号、ほかの行はカーソルからの距離（d4j の 4 を画面で読む）
+-- 行番号。全部の行に本当の行番号を出す。見えている行へは 77G や :77 で飛ぶ。
+-- relativenumber（カーソルからの距離を出す。d4j の 4 を画面で読める）は、行番号で飛ぶのに邪魔なので使わない
 vim.opt.number = true
-vim.opt.relativenumber = true
 
 -- ヤンクを macOS のクリップボードと共有する（yy のあと他のアプリで Cmd+v、ブラウザでコピーしたものを p）。
 -- 消したもの（dd、x、ciw）もクリップボードに入るので、外でコピーしたあとに dd すると上書きされる。
